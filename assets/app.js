@@ -60,7 +60,6 @@ function layout() {
   const page = document.body.dataset.nav || document.body.dataset.page, home = page === 'home';
   const nav = [['catalog', 'Магазин', 'catalog.html'], ['lines', 'Линейки', 'index.html#lines'], ['journal', 'Журнал об Алтае', 'journal.html'], ['about', 'О бренде', 'index.html#story'], ['bonus', 'Бонусы', 'index.html#bonus']];
   document.body.insertAdjacentHTML('afterbegin', `
-  <div class="demo-bar">Демо-концепт интернет-магазина «Алтайна» · вариант 6 «Рассвет». Цены условные; заказы не отправляются, оплата не проводится.</div>
   <header class="header ${home ? 'float' : 'solid'}"><div class="wrap"><div class="bar">
     <a class="logo" href="index.html">${home ? '<img src="img/logo-white.png" alt="Алтайна">' : '<img class="lg-w" src="img/logo-white.png" alt="Алтайна"><img class="lg-b" src="img/logo-blue.png" alt="Алтайна">'}</a>
     <nav class="nav" id="nav">${nav.map(([k, t, h]) => `<a href="${h}" class="${k === page ? 'active' : ''}">${t}</a>`).join('')}</nav>
@@ -78,7 +77,7 @@ function layout() {
     <div><h4>Контакты</h4><a href="mailto:info@алтайна.рф">info@алтайна.рф</a><a href="tel:+79831743434">+7 983 174-34-34</a><p style="font-size:.85rem;margin-top:8px">Алтайский край, Первомайский район, с. Фирсово</p></div>
   </div><div class="bottom">© 2026 Алтайна · демо-концепт сайта${typeof PHOTOS !== 'undefined' ? `<details class="credits"><summary>Фото Алтая — Wikimedia Commons</summary>${Object.values(PHOTOS).map(p => `<a href="${p.url}" target="_blank" rel="noopener">${p.ru} — ${esc(p.author)}, ${p.license}</a>`).join('')}</details>` : ''}</div></div></footer><div class="toast" id="toast"></div>`);
   cart.save(cart.items());
-  const fixTop = () => { const h = document.querySelector('.header.float'); if (h) h.style.top = document.querySelector('.demo-bar').offsetHeight + 'px'; };
+  const fixTop = () => { const h = document.querySelector('.header.float'); if (h) h.style.top = '0px'; };
   fixTop(); addEventListener('resize', fixTop);
 }
 
