@@ -1,0 +1,37 @@
+/* Вариант 6 «От ночи к рассвету»: небо меняется при прокрутке */
+html { background: #0B1028; }
+body.dawn-page { background: transparent; }
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #05081A, #0B1028); }
+.sky-stars { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .4s; }
+.sun { position: absolute; right: 14%; top: 0; width: 170px; height: 170px; border-radius: 50%; opacity: 0; will-change: transform;
+  background: radial-gradient(circle at 45% 42%, #FFFDF2 0%, #FFE7A3 40%, var(--sun-edge, #FF9E6B) 72%);
+  box-shadow: 0 0 80px 30px color-mix(in srgb, var(--sun-edge, #FF9E6B) 55%, transparent), 0 0 220px 90px rgba(255,214,150,.25); }
+.sun::before { content: ''; position: absolute; inset: -60%; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,240,200,.16) 0deg 4deg, transparent 4deg 18deg);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  animation: rays 60s linear infinite; }
+@keyframes rays { to { transform: rotate(360deg); } }
+.birds { position: absolute; left: 0; top: 30%; width: 100%; height: 120px; opacity: 0; transition: opacity 1.2s; }
+.birds svg { position: absolute; width: 46px; fill: none; stroke: #3D4A6E; stroke-width: 2.2; stroke-linecap: round; animation: fly 26s linear infinite; }
+.birds svg:nth-child(2) { width: 32px; top: 30px; animation-duration: 31s; animation-delay: -9s; }
+.birds svg:nth-child(3) { width: 26px; top: 64px; animation-duration: 36s; animation-delay: -18s; }
+@keyframes fly { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 80px)); } }
+
+.dawn-page section.block, .dawn-page .berries { background-color: transparent; }
+.dawn-page .berries { background: none; }
+.dawn-page .lines { background: rgba(18,26,58,.55); backdrop-filter: blur(6px); }
+.dawn-page .lines.tone-light { background: rgba(255,255,255,.6); }
+.dawn-page .panorama .pbg { background-image: url(../img/photo/teletskoe-dawn.webp);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+.dawn-page .panorama .pbg::after { background: linear-gradient(180deg, transparent, rgba(40,15,60,.3) 50%, transparent); }
+.dawn-page .tone-light .card, .dawn-page .tone-light .place-card, .dawn-page .tone-light .map, .dawn-page .tone-light .level:not(.l3) { background: rgba(255,255,255,.82); backdrop-filter: blur(6px); }
+.dawn-page .tone-light .key, .dawn-page .tone-light .chip { background: rgba(255,255,255,.7); }
+.dawn-page .soon { background: linear-gradient(135deg, rgba(255,236,244,.85), rgba(247,232,252,.85)); }
+.dawn-page .buy { background: linear-gradient(120deg, rgba(227,236,249,.85), rgba(251,234,240,.85)); }
+.dawn-page .tone-dark .card { background: rgba(18,26,58,.85); }
+/* подписи разделов-времени суток */
+.time-tag { display: block; width: fit-content; margin-bottom: 14px; font: 600 .72rem var(--body); letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+/* внутренние страницы — ясное утро */
+body.morning { background: linear-gradient(180deg, #D7E8F6 0, #F7F3EA 520px) no-repeat, #F7F3EA; }
+@media (max-width: 560px) { .sun { width: 110px; height: 110px; right: 8%; } }
+@media (prefers-reduced-motion: reduce) { .sun::before, .birds svg { animation: none; } }
