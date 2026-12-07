@@ -189,3 +189,8 @@ button.chip.on { background: var(--btn); color: var(--btn-fg); border-color: var
   #tab th, #tab td { padding: 8px 10px 8px 0; }
   .moon { width: 64px; height: 64px; right: 8%; top: 16%; }
 }
+
+/* плашка-уведомление: на телефоне текст в 3–4 строки, и сдвига на 140px не хватало — край торчал снизу */
+.toast { bottom: calc(20px + env(safe-area-inset-bottom)); left: 16px; right: 16px; margin: 0 auto; width: fit-content; max-width: 560px; text-align: center; border-radius: 22px;
+  transform: translateY(calc(100% + 60px)); opacity: 0; visibility: hidden; transition: transform .35s, opacity .35s, visibility 0s .35s; }
+.toast.show { transform: none; opacity: 1; visibility: visible; transition: transform .35s, opacity .35s; }
