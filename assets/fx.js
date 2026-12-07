@@ -5,6 +5,7 @@
   const Q = new URLSearchParams(location.search);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('shot');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (Q.has('shot')) document.documentElement.classList.add('no-par'); // скриншоты — без параллакса
   let lastPt = null;
   addEventListener('pointerdown', e => { lastPt = { x: e.clientX, y: e.clientY }; }, true);
 
@@ -106,7 +107,7 @@
   // плавный параллакс панорамы (раньше был background-attachment: fixed — он дрожит в Chrome)
   function initPanorama() {
     const pan = document.querySelector('.panorama'), pbg = pan?.querySelector('.pbg'); if (!pbg) return;
-    if (still || !fine) return;
+    if (still || !fine || CSS.supports('animation-timeline: view()')) return; // там параллакс делает CSS (fx.css)
     let queued = false;
     const move = () => { queued = false; const r = pan.getBoundingClientRect();
       if (r.bottom < -100 || r.top > innerHeight + 100) return;

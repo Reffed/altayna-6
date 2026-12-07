@@ -37,3 +37,15 @@
 
 @media (prefers-reduced-motion: reduce) { .mist i, .fireflies i, .wish-hint { animation: none; } }
 .shot .mist i, .shot .fireflies i, .shot .wish-hint, .shot .aurora { animation: none !important; }
+
+/* параллакс на чистом CSS (scroll-driven animations): считает браузер, без JS — не дрожит, работает и на телефоне.
+   Браузеры без поддержки (пока Firefox) — фон панорамы двигает запасной скрипт в fx.js, первый экран неподвижен */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.no-par) .hero .bg { animation: par-hero linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    html:not(.no-par) .panorama { view-timeline: --pan block; }
+    html:not(.no-par) .panorama .pbg { inset: -14% 0; animation: par-pan linear both; animation-timeline: --pan; }
+  }
+}
+@keyframes par-hero { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 30vh, 0); } }
+@keyframes par-pan { from { transform: translate3d(0, -10%, 0); } to { transform: translate3d(0, 10%, 0); } }
