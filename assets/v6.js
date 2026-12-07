@@ -46,6 +46,8 @@
     sun.style.setProperty('--sun-edge', mix('#FF7A59', '#FFD27A', rise));
     birds.style.opacity = ss(.55, .65, p);
   };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; upd(); }); } }, { passive: true });
+  addEventListener('resize', upd);
   upd(); frame();
 })();

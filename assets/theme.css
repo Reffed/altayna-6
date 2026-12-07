@@ -96,7 +96,7 @@ h2 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); }
 .story .stone img { filter: drop-shadow(0 0 50px rgba(233,196,106,.18)) drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
 
 .panorama { position: relative; min-height: clamp(420px, 70vh, 640px); display: grid; place-items: center; text-align: center; overflow: hidden; }
-.panorama .pbg { position: absolute; inset: 0; background: url(../img/photo/kucherla-sunset.webp) center / cover fixed; }
+.panorama .pbg { position: absolute; inset: -18% 0; background: url(../img/photo/kucherla-sunset.webp) center / cover; will-change: transform; }
 .panorama .pbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--page) 0%, rgba(11,16,40,.3) 26%, rgba(11,16,40,.42) 74%, var(--page) 100%); }
 .panorama blockquote { position: relative; margin: 0; padding: 0 24px; max-width: 900px; font-family: var(--head); font-style: italic; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.25; color: #FFF6DA; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
 .panorama cite { display: block; margin-top: 18px; font: 600 .8rem var(--body); letter-spacing: .2em; text-transform: uppercase; color: #E9C46A; font-style: normal; }
@@ -182,5 +182,4 @@ button.chip.on { background: var(--btn); color: var(--btn-fg); border-color: var
 
 @media (max-width: 560px) {
   .moon { width: 64px; height: 64px; right: 8%; top: 16%; }
-  .panorama .pbg { background-attachment: scroll; }
 }

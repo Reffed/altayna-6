@@ -103,5 +103,18 @@
     addEventListener('load', draw);
   }
 
-  document.addEventListener('DOMContentLoaded', () => { initHero(); initBerries(); });
+  // плавный параллакс панорамы (раньше был background-attachment: fixed — он дрожит в Chrome)
+  function initPanorama() {
+    const pan = document.querySelector('.panorama'), pbg = pan?.querySelector('.pbg'); if (!pbg) return;
+    if (still || !fine) return;
+    let queued = false;
+    const move = () => { queued = false; const r = pan.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // −1…1
+      pbg.style.transform = `translate3d(0, ${(k * -12).toFixed(2)}%, 0)`; };
+    move(); addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+    addEventListener('resize', move);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { initHero(); initBerries(); initPanorama(); });
 })();

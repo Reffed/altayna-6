@@ -118,11 +118,12 @@ const pages = {
   home() {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bg = $('.hero .bg'), bubbles = document.querySelectorAll('.bubble');
-    if (bg && !still) addEventListener('scroll', () => {
-      const y = scrollY; if (y > innerHeight * 1.2) return;
-      bg.style.transform = `translateY(${y * 0.35}px) scale(1.05)`;
-      bubbles.forEach((b, i) => b.style.transform = `translateY(${-y * (0.25 + i * 0.12)}px)`);
-    }, { passive: true });
+    if (bg && !still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let queued = false;
+      const par = () => { queued = false; const y = Math.min(scrollY, innerHeight * 1.2);
+        bg.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0) scale(1.05)`; };
+      par(); addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(par); } }, { passive: true });
+    }
     const rot = $('#rot');
     if (rot && !still) { const words = ['работающая', 'действенная', 'натуральная', 'алтайская']; let wi = 0;
       setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 350); }, 2400); }
