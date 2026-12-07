@@ -19,7 +19,7 @@
 .mist { position: absolute; left: 0; right: 0; bottom: 70px; height: 260px; z-index: 2; pointer-events: none; overflow: hidden; }
 .mist i { position: absolute; top: 0; bottom: 0; left: -50%; width: 200%; opacity: .5;
   background: radial-gradient(30% 45% at 20% 70%, rgba(220,230,255,.22), transparent 70%), radial-gradient(25% 40% at 55% 60%, rgba(220,230,255,.18), transparent 70%), radial-gradient(30% 45% at 85% 75%, rgba(220,230,255,.2), transparent 70%);
-  filter: blur(14px); animation: drift 38s linear infinite alternate; }
+  filter: blur(14px); will-change: transform; animation: drift 38s linear infinite alternate; }
 .mist i + i { animation-duration: 55s; animation-direction: alternate-reverse; opacity: .35; top: 40px; }
 @keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 

@@ -116,5 +116,5 @@
     addEventListener('resize', move);
   }
 
-  document.addEventListener('DOMContentLoaded', () => { initHero(); initBerries(); initPanorama(); });
+  document.addEventListener('DOMContentLoaded', () => { initHero(); initBerries(); });
 })();

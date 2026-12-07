@@ -117,12 +117,7 @@ const pages = {
   home() {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bg = $('.hero .bg'), bubbles = document.querySelectorAll('.bubble');
-    if (bg && !still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      let queued = false;
-      const par = () => { queued = false; const y = Math.min(scrollY, innerHeight * 1.2);
-        bg.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0) scale(1.05)`; };
-      par(); addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(par); } }, { passive: true });
-    }
+    // фон первого экрана неподвижен: сдвиг скриптом при быстрой прокрутке дрожит
     const rot = $('#rot');
     if (rot && !still) { const words = ['работающая', 'действенная', 'натуральная', 'алтайская']; let wi = 0;
       setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 350); }, 2400); }
@@ -349,8 +344,10 @@ function stars(cv, still) {
     if (shoot) { shoot.l += 14 * devicePixelRatio; const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x + shoot.l, shoot.y + shoot.l * .4);
       g.addColorStop(0, 'rgba(255,246,218,0)'); g.addColorStop(1, 'rgba(255,246,218,.9)'); ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(shoot.x + shoot.l, shoot.y + shoot.l * .4); ctx.stroke();
       if (shoot.l > W * .25) shoot = null; }
-    if (!still) requestAnimationFrame(frame);
+    if (!still && vis) requestAnimationFrame(frame); else running = false;
   };
+  let vis = true, running = true;
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !running && !still) { running = true; requestAnimationFrame(frame); } }).observe(cv);
   frame();
 }
 

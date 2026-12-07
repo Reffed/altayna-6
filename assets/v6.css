@@ -19,12 +19,12 @@ body.dawn-page { background: transparent; }
 
 .dawn-page section.block, .dawn-page .berries { background-color: transparent; }
 .dawn-page .berries { background: none; }
-.dawn-page .lines { background: rgba(18,26,58,.55); backdrop-filter: blur(6px); }
+.dawn-page .lines { background: rgba(18,26,58,.72); }
 .dawn-page .lines.tone-light { background: rgba(255,255,255,.6); }
 .dawn-page .panorama .pbg { background-image: url(../img/photo/teletskoe-dawn.webp);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
 .dawn-page .panorama .pbg::after { background: linear-gradient(180deg, transparent, rgba(40,15,60,.3) 50%, transparent); }
-.dawn-page .tone-light .card, .dawn-page .tone-light .place-card, .dawn-page .tone-light .map, .dawn-page .tone-light .level:not(.l3) { background: rgba(255,255,255,.82); backdrop-filter: blur(6px); }
+.dawn-page .tone-light .card, .dawn-page .tone-light .place-card, .dawn-page .tone-light .map, .dawn-page .tone-light .level:not(.l3) { background: rgba(255,255,255,.9); }
 .dawn-page .tone-light .key, .dawn-page .tone-light .chip { background: rgba(255,255,255,.7); }
 .dawn-page .soon { background: linear-gradient(135deg, rgba(255,236,244,.85), rgba(247,232,252,.85)); }
 .dawn-page .buy { background: linear-gradient(120deg, rgba(227,236,249,.85), rgba(251,234,240,.85)); }
